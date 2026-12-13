@@ -1,4 +1,5 @@
-# exerc-cios-poo
+# exerc-cios-poo em js
+
 lista de exercícios de poo em js
 1/sistema de termómetro
 class Termometro{
