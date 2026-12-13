@@ -1,0 +1,48 @@
+python 13/12/2026
+import math
+def delta(a,b,c):
+  return b**2 -4*a*c
+def raizes(a,b,c):
+  if delta(a,b,c) >0:
+      return 2
+  elif  delta(a,b,c) ==0 :
+    return 1
+  else:
+    return 0
+def baskara(a,b,c):
+  if raizes(a,b,c) == 2:
+    x1 = (-b + math.sqrt(delta(a,b,c)))/(2*a)
+    x2 = (-b - math.sqrt(delta(a,b,c)))/(2*a)  
+    return x1,x2
+  elif  raizes(a,b,c) == 1:
+    x1 = (-b + math.sqrt(delta(a,b,c)))/(2*a)
+    return x1
+  else:
+    return 'essa funvao nao apresenta raizes reais'
+def vertices(a,b,c):
+  xv = -b/(2*a)
+  yv = -delta(a,b,c)/(4*a)
+  return xv,yv
+
+def concavidade(a):
+  if a >0:
+    return 'para cima'
+  else:
+    return 'para baixo'
+def valores(a,b,c,x):
+  return a*x**2+b*x+c
+def eixoy(c):
+  return c
+a = float(input('digite o valor de a '))
+while a == 0:
+  a = float(input('digite um valor de a diferente de zero'))
+b =  float(input('digite o valor de b'))
+c =  float(input('digite o valor de c '))
+print(f'ANALISES DA FUNCAO f(x) ={a}x**2 +{b}x+{c}')
+print(f"delta:{delta(a,b,c)},número de raizes:{raizes(a,b,c)}")
+print(f"raize/s {baskara(a,b,c)}")
+print(f'vertices:{vertices(a,b,c)}')
+print(f"concavidade {concavidade(a)}")
+print(f"Corta o eixo y em: (0,{eixoy(c)},")
+n = float(input('digite um x para calcular f(x):'))
+print(valores(a,b,c,n))
