@@ -1,0 +1,58 @@
+class Livro {
+#titulo
+#paginas
+#paginaslidas
+    constructor(titulo,paginas,paginaslidas){
+        while(typeof titulo !== 'string' || titulo.trim().length == 0){
+            titulo = prompt('digite um titulo válido')
+
+        }
+         
+            
+      while(!Number.isInteger(paginas) || paginas <= 0) {
+      pagina = Number(prompt('digite um número inteiro positivo nao nulo'))
+    }
+    this.#titulo = titulo.trim()
+    this.#paginas = paginas
+    this.#paginaslidas = 0   
+    }
+    
+    ler(paginas){
+        if(paginas <=0 || paginas%1 != 0 || Number.isNaN(Number(paginas)) || this.#paginaslidas + paginas > this.#paginas || paginas>= this.#paginas){
+            return false
+        }else{
+            this.#paginaslidas  = this.#paginaslidas + paginas
+            return true
+                
+        }
+    }
+    voltar(paginas){
+        if(paginas <=0 || paginas%1 != 0 || Number.isNaN(Number(paginas)) || this.#paginaslidas - paginas <= 0  || paginas >= this.#paginas){
+            return false
+        }else{
+            this.#paginaslidas  = this.#paginaslidas -paginas
+            return true
+        }
+    }
+    progresso(){
+       
+           let p = this.#paginaslidas*100/this.#paginas
+        return p
+    }
+    terminado(){
+        return this.#paginaslidas == this.#paginas
+    }
+    reiniciar(){
+        if(this.terminado==true){
+            return false
+        }else{
+            this.#paginaslidas = 0
+            return true
+        }
+
+
+
+
+
+
+    }    }
